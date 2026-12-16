@@ -10,6 +10,8 @@ const {
 
 const additionalChainConfig = {}
 
+const VOTE_TITLE = 'Pause the original Marketplace contract (0x8e5660b4ab70168b5a6feea0e0315cb49c8cd539)'
+
 const { orgUrl, kernel, acl, agent, sabVoting, sabTokenManager } = chainEnv.buildConfig(additionalChainConfig)
 
 /*******************
@@ -45,10 +47,8 @@ async function main() {
     },
   ]
   const agentExecuteCallsScript = encodeCallsScript(agentExecuteExternalAction)
-  const sabVoteForwardDataForTokenManager = encodeForward(agentExecuteCallsScript)
-  const sabVoteForwardCallScriptForTokenManager = encodeCallsScript([
-    { to: sabVoting, data: sabVoteForwardDataForTokenManager },
-  ])
+  const sabNewVoteData = abi.encodeFunctionCall(abis.VOTING_NEW_VOTE, [agentExecuteCallsScript, VOTE_TITLE])
+  const sabVoteForwardCallScriptForTokenManager = encodeCallsScript([{ to: sabVoting, data: sabNewVoteData }])
   const sabForwardDataForTokenManager = encodeForward(sabVoteForwardCallScriptForTokenManager)
 
   console.log('Pause Marketplace')
