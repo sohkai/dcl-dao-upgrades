@@ -361,6 +361,16 @@ const RELEASE = {
   type: 'function',
 }
 
+const PAUSE = {
+  constant: false,
+  inputs: [],
+  name: 'pause',
+  outputs: [],
+  payable: false,
+  stateMutability: 'nonpayable',
+  type: 'function',
+}
+
 module.exports = {
   // Forwarding
   FORWARD,
@@ -386,4 +396,5 @@ module.exports = {
   ADD_CONTROLLER,
   REMOVE_CONTROLLER,
   RELEASE,
+  PAUSE,
 }
