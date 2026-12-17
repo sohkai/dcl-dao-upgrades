@@ -361,10 +361,19 @@ const RELEASE = {
   type: 'function',
 }
 
-const PAUSE = {
+const MARKETPLACE_CANCEL_ORDER = {
   constant: false,
-  inputs: [],
-  name: 'pause',
+  inputs: [
+    {
+      name: 'nftAddress',
+      type: 'address',
+    },
+    {
+      name: 'assetId',
+      type: 'uint256',
+    },
+  ],
+  name: 'cancelOrder',
   outputs: [],
   payable: false,
   stateMutability: 'nonpayable',
@@ -396,5 +405,5 @@ module.exports = {
   ADD_CONTROLLER,
   REMOVE_CONTROLLER,
   RELEASE,
-  PAUSE,
+  MARKETPLACE_CANCEL_ORDER,
 }
